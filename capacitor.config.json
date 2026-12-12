@@ -1,0 +1,13 @@
+{
+  "appId": "app.localmind.chat",
+  "appName": "LocalMind",
+  "webDir": "dist",
+  "server": {
+    "androidScheme": "https"
+  },
+  "plugins": {
+    "Keyboard": {
+      "resize": "body"
+    }
+  }
+}

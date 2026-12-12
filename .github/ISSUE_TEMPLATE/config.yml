@@ -1,0 +1,11 @@
+blank_issues_enabled: false
+contact_links:
+  - name: Questions and setup help
+    url: https://github.com/M0-AR/localmind/blob/main/SUPPORT.md
+    about: Read the support guide before opening an issue.
+  - name: Security report
+    url: https://github.com/M0-AR/localmind/security/advisories/new
+    about: Report vulnerabilities privately, never in a public issue.
+  - name: Live demo
+    url: https://M0-AR.github.io/localmind/preview.html
+    about: Try the product before filing a UI issue.

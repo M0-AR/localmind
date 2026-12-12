@@ -1,0 +1,49 @@
+name: Feature request
+description: Propose a user-facing improvement
+title: "[Feature]: "
+labels: ["enhancement"]
+body:
+  - type: textarea
+    id: problem
+    attributes:
+      label: What problem does this solve?
+      description: Describe the user need, not only the implementation.
+    validations:
+      required: true
+  - type: textarea
+    id: proposal
+    attributes:
+      label: Proposed solution
+    validations:
+      required: true
+  - type: textarea
+    id: alternatives
+    attributes:
+      label: Alternatives considered
+    validations:
+      required: false
+  - type: dropdown
+    id: area
+    attributes:
+      label: Area
+      options:
+        - Chat experience
+        - Model catalog or downloads
+        - Android
+        - iOS
+        - Web / PWA
+        - Showcase / 3D lab
+        - Accessibility
+        - Documentation
+        - Self-hosting / packaging
+    validations:
+      required: true
+  - type: checkboxes
+    id: scope
+    attributes:
+      label: Scope check
+      options:
+        - label: This does not require an account, telemetry or a hosted inference backend.
+          required: true
+        - label: I searched existing issues and discussions.
+          required: true

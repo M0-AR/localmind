@@ -1,0 +1,17 @@
+services:
+  localmind:
+    image: ghcr.io/m0-ar/localmind:latest
+    build:
+      context: .
+    ports:
+      - "8080:8080"
+    restart: unless-stopped
+    read_only: true
+    tmpfs:
+      - /tmp
+      - /var/cache/nginx
+      - /var/run
+    security_opt:
+      - no-new-privileges:true
+    cap_drop:
+      - ALL

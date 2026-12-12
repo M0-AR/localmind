@@ -1,0 +1,83 @@
+{
+  "name": "localmind",
+  "private": true,
+  "version": "1.0.0",
+  "type": "module",
+  "description": "A local-first AI chat app for Android, iOS and the web. CPU-only, no account, no telemetry.",
+  "license": "MIT",
+  "scripts": {
+    "dev": "vite",
+    "build": "tsc -b && vite build",
+    "typecheck": "tsc -b --pretty false",
+    "lint": "oxlint",
+    "preview": "vite preview",
+    "cap:sync": "npm run build && cap sync",
+    "cap:android": "npm run build && cap sync android",
+    "cap:ios": "npm run build && cap sync ios",
+    "assets:qr": "node scripts/generate-qr.mjs",
+    "release:android": "bash scripts/build-android-release.sh",
+    "verify": "npm run typecheck && npm run lint && npm run build"
+  },
+  "dependencies": {
+    "@cantoo/capacitor-llama": "0.2.1",
+    "@capacitor/android": "^8.7.1",
+    "@capacitor/app": "^8.1.2",
+    "@capacitor/browser": "^8.0.5",
+    "@capacitor/core": "^8.7.1",
+    "@capacitor/device": "^8.0.3",
+    "@capacitor/file-transfer": "^2.0.7",
+    "@capacitor/filesystem": "^8.1.6",
+    "@capacitor/haptics": "^8.0.2",
+    "@capacitor/ios": "^8.7.1",
+    "@capacitor/keyboard": "^8.0.6",
+    "@capacitor/share": "^8.0.3",
+    "@capacitor/status-bar": "^8.0.4",
+    "@wllama/wllama": "4.0.0",
+    "dexie": "^4.4.7",
+    "highlight.js": "^11.12.0",
+    "lucide-react": "^1.90.0",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "react-markdown": "^10.1.0",
+    "rehype-highlight": "^7.0.2",
+    "remark-gfm": "^4.0.1",
+    "three": "^0.187.0",
+    "zustand": "^5.1.0"
+  },
+  "devDependencies": {
+    "@capacitor/assets": "^4.0.0",
+    "@capacitor/cli": "^8.7.1",
+    "@types/node": "^26.6.6",
+    "@types/react": "^19.3.0",
+    "@types/react-dom": "^19.3.0",
+    "@types/three": "^0.187.0",
+    "@vitejs/plugin-react": "^6.3.0",
+    "oxlint": "^1.94.0",
+    "qrcode": "^1.5.4",
+    "typescript": "~7.0.2",
+    "vite": "^8.4.0"
+  },
+  "engines": {
+    "node": ">=22"
+  },
+  "author": "LocalMind contributors",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/M0-AR/localmind.git"
+  },
+  "homepage": "https://M0-AR.github.io/localmind/preview.html",
+  "bugs": {
+    "url": "https://github.com/M0-AR/localmind/issues"
+  },
+  "keywords": [
+    "local-first",
+    "llm",
+    "privacy",
+    "offline",
+    "android",
+    "ios",
+    "pwa",
+    "llama.cpp",
+    "webassembly"
+  ]
+}

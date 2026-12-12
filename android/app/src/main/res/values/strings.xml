@@ -1,0 +1,7 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+    <string name="app_name">LocalMind</string>
+    <string name="title_activity_main">LocalMind</string>
+    <string name="package_name">app.localmind.chat</string>
+    <string name="custom_url_scheme">app.localmind.chat</string>
+</resources>
