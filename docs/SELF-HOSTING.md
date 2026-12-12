@@ -218,7 +218,7 @@ docker compose up -d
 The image tag is immutable per digest; pin a version tag for production:
 
 ```bash
-docker pull ghcr.io/m0-ar/localmind:v1.0.0
+docker pull ghcr.io/m0-ar/localmind:1.0.0
 ```
 
 ### Static build

@@ -13,6 +13,10 @@ RUN npm run build
 # Serve static assets with cross-origin isolation
 FROM nginxinc/nginx-unprivileged:1.27-alpine
 
+LABEL org.opencontainers.image.source="https://github.com/M0-AR/localmind"
+LABEL org.opencontainers.image.description="Private, local-first AI workspace for Android, web and iOS. Runs GGUF models on-device."
+LABEL org.opencontainers.image.licenses="MIT"
+
 COPY docker/nginx.conf /etc/nginx/conf.d/default.conf
 COPY --from=build /app/dist /usr/share/nginx/html
 
