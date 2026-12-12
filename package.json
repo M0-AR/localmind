@@ -23,7 +23,7 @@
     "@capacitor/android": "^8.7.1",
     "@capacitor/app": "^8.1.2",
     "@capacitor/browser": "^8.0.5",
-    "@capacitor/core": "^8.7.1",
+    "@capacitor/core": "^9.1.1",
     "@capacitor/device": "^8.0.3",
     "@capacitor/file-transfer": "^2.0.7",
     "@capacitor/filesystem": "^8.1.6",
