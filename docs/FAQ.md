@@ -54,7 +54,7 @@ GitHub Pages cannot set the COOP/COEP headers needed for multi-threaded WebAssem
 
 ## Is there an iOS download?
 
-Not as a raw `.ipa`. Apple requires signing and provisioning. The Capacitor iOS shell is in the repository; a public install needs TestFlight, the App Store or Ad Hoc. See [DISTRIBUTION.md](DISTRIBUTION.md#ios).
+Yes. The [latest release](https://github.com/M0-AR/localmind/releases/latest/download/localmind-ios.ipa) carries an unsigned sideload IPA. It must be re-signed with Sideloadly or AltStore before it can be installed; a free Apple ID normally expires after 7 days. For a public install, use TestFlight, the App Store or Ad Hoc with the Capacitor shell in `ios/`. See [IOS-SIDELOAD.md](IOS-SIDELOAD.md).
 
 ## Is there an Android APK?
 

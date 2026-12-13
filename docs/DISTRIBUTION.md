@@ -1,6 +1,6 @@
 # Distribution guide
 
-LocalMind ships through five channels: GitHub Pages, a signed Android APK, a Google Play upload bundle, TestFlight/App Store for iOS, and a container image on GHCR. This document explains what each channel can and cannot do, how to build it, and how to verify it.
+LocalMind ships through six channels: GitHub Pages, a signed Android APK, a Google Play upload bundle, an unsigned iOS sideload IPA, TestFlight/App Store for iOS, and a container image on GHCR. This document explains what each channel can and cannot do, how to build it, and how to verify it.
 
 The stable URLs used by the app, the showcase and the QR codes are:
 
@@ -9,9 +9,10 @@ The stable URLs used by the app, the showcase and the QR codes are:
 | Showcase | `https://M0-AR.github.io/localmind/preview.html` |
 | Web app | `https://M0-AR.github.io/localmind/?demo=chat` |
 | Android APK | `https://github.com/M0-AR/localmind/releases/latest/download/localmind-android.apk` |
+| iOS sideload IPA | `https://github.com/M0-AR/localmind/releases/latest/download/localmind-ios.ipa` |
 | Releases | `https://github.com/M0-AR/localmind/releases` |
 | Container | `ghcr.io/m0-ar/localmind:latest` |
-| iOS guide | `https://M0-AR.github.io/localmind/preview.html#ios-guide` |
+| iOS sideload guide | [docs/IOS-SIDELOAD.md](IOS-SIDELOAD.md) |
 
 If you fork the repository, replace `M0-AR` and `localmind` everywhere, then regenerate the QR codes.
 
@@ -174,15 +175,44 @@ Target API 36 is required for new apps and updates as of August 31, 2026. The pr
 
 ---
 
-## iOS: TestFlight, App Store or Ad Hoc
+## iOS: sideload, TestFlight, App Store or Ad Hoc
 
-### Why there is no raw `.ipa` button
+Apple requires every installable iOS app to be signed and provisioned. A website cannot install an unsigned app directly. LocalMind therefore has two iOS shells:
 
-Apple requires every installable iOS app to be signed and provisioned. A public website cannot bypass that. An unsigned `.ipa` will not install on a normal device, and LocalMind will not publish a fake download button.
+- `ios-sideload/`: a Linux-buildable WKWebView shell that serves the same `dist/` build as the web app. The GitHub release carries its unsigned IPA; Sideloadly, AltStore or a paid certificate re-signs it for a device.
+- `ios/`: the Capacitor shell with the native `@cantoo/capacitor-llama` plugin. It needs macOS and Xcode and is the route for TestFlight, the App Store and Ad Hoc.
 
-The iOS shell exists in `ios/` and is generated with CocoaPods because `@cantoo/capacitor-llama` 0.2.1 ships a podspec, not a Swift Package. It needs macOS and Xcode to compile and sign.
+The sideload shell uses wllama/WASM, not native llama.cpp. It is slower, subject to WebView storage limits, and intended for private testing and sharing.
 
-### Build the shell
+### Unsigned sideload IPA
+
+Download: `https://github.com/M0-AR/localmind/releases/latest/download/localmind-ios.ipa`
+
+Requirements:
+
+- iOS 17.0 or newer, arm64.
+- A Windows or macOS computer with Sideloadly or AltStore.
+- A free Apple ID (normally 7-day signing) or a paid Apple Developer certificate.
+- Developer Mode enabled on the device if iOS asks for it.
+
+Build the IPA on Linux with Clang, `ld64.lld` 20+, and the iPhoneOS 18.6 SDK:
+
+```bash
+npm ci --ignore-scripts --no-audit --no-fund
+npm run build
+./ios-sideload/build.sh
+```
+
+The output is `ios-sideload/build/localmind-ios.ipa`. The build is unsigned/ad-hoc; no Mac or Xcode is required. Full toolchain notes and install steps are in [IOS-SIDELOAD.md](IOS-SIDELOAD.md).
+
+Caveats:
+
+- The bundle id is `app.localmind.chat`; it conflicts with the signed TestFlight/App Store build. Remove one or change the id and rebuild.
+- A free Apple ID normally needs re-signing every 7 days.
+- The web UI stores models in WebView storage; iOS may reclaim that space.
+- This is not a public one-tap install. Use TestFlight or the App Store for that.
+
+### Build the signed Capacitor shell
 
 On macOS with Xcode and CocoaPods:
 
@@ -230,7 +260,7 @@ Ad Hoc works for registered devices only. You need the device UDIDs in the provi
 
 ### Current iOS status
 
-The shell is present, synced and documented. It has not been compiled in this Linux environment. The public Pages copy says this honestly and links to this document. A signed TestFlight link should be added here and on the release page once a macOS build exists.
+The unsigned sideload IPA is built and attached to release `v1.0.0`. The arm64 binary was verified for chained fixups, iOS 17.0 minimum, no dynamic-lookup placeholders, and a byte-identical `wllama.wasm`; it has not been installed on a physical iPhone in this environment. The Capacitor shell is present, synced and documented but has not been compiled here because Xcode requires macOS. A signed TestFlight link should be added once a macOS build exists.
 
 ---
 

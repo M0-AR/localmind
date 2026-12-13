@@ -20,7 +20,7 @@
 
 **The product:** LocalMind moves the model to the device. You download a GGUF file once, the app loads it into memory, and generation runs on the CPU beside you. The chat history, system prompt, settings and model file stay in local storage. There is no account to create and no per-token bill.
 
-**What makes it credible:** the privacy claim is architectural, not a policy promise. The web build uses [`@wllama/wllama`](https://github.com/ngxson/wllama) (llama.cpp compiled to WebAssembly); Android and iOS use [`@cantoo/capacitor-llama`](https://github.com/cantoo-scribe/capacitor-llama) (llama.cpp compiled into the app). Both paths force CPU inference. The same React and TypeScript codebase ships to all three platforms.
+**What makes it credible:** the privacy claim is architectural, not a policy promise. The web build and the Linux-built iOS sideload shell use [`@wllama/wllama`](https://github.com/ngxson/wllama) (llama.cpp compiled to WebAssembly); Android and the signed Capacitor iOS app use [`@cantoo/capacitor-llama`](https://github.com/cantoo-scribe/capacitor-llama) (llama.cpp compiled into the app). Both paths force CPU inference. The same React and TypeScript codebase ships to all three platforms.
 
 **Who it is for:** founders and operators who need private drafts; researchers and students who want to touch the stack; field and regulated teams who cannot depend on connectivity; builders who want a serious Capacitor + local-inference reference.
 
@@ -37,7 +37,7 @@
 | **Showcase** | The product story, live iframes, value lab, 3D neural lab and installation guide | [M0-AR.github.io/localmind/preview.html](https://M0-AR.github.io/localmind/preview.html) |
 | **Web app** | The real React app in your browser. Pick SmolLM2 360M for the smallest download. | [Open the web app](https://M0-AR.github.io/localmind/?demo=chat) |
 | **Android** | Signed APK, direct install. Android 7.0+ (`minSdk 24`), arm64 or x86_64. | [Download APK](https://github.com/M0-AR/localmind/releases/latest/download/localmind-android.apk) |
-| **iOS** | Capacitor shell built with CocoaPods. Public install requires TestFlight or the App Store. | [iOS distribution guide](docs/DISTRIBUTION.md#ios) |
+| **iOS** | Unsigned sideload IPA built on Linux. Re-sign with Sideloadly/AltStore; TestFlight or the App Store for public installs. | [Download IPA](https://github.com/M0-AR/localmind/releases/latest/download/localmind-ios.ipa) · [guide](docs/IOS-SIDELOAD.md) |
 | **Self-host** | Static build or the published container. No backend to operate. | [Self-hosting guide](docs/SELF-HOSTING.md) |
 | **Container** | `ghcr.io/m0-ar/localmind:latest` | [GitHub Packages](https://github.com/M0-AR/localmind/pkgs/container/localmind) |
 
@@ -51,7 +51,7 @@
   <sub>Android APK &nbsp;&nbsp;·&nbsp;&nbsp; Live demo &nbsp;&nbsp;·&nbsp;&nbsp; iOS guide</sub>
 </p>
 
-> The Android APK is signed by the release key. The QR codes point at stable, public URLs; if you fork the project, regenerate them with `npm run assets:qr`. iOS cannot install a raw `.ipa` from a website — Apple requires signing and provisioning. LocalMind does not fake that button.
+> The Android APK is signed by the release key. The iOS IPA is unsigned: download it, re-sign it with Sideloadly or AltStore, and install it over USB. A free Apple ID normally needs re-signing every 7 days. The QR codes point at stable, public URLs; if you fork the project, regenerate them with `npm run assets:qr`.
 
 ---
 
@@ -199,7 +199,7 @@ LocalMind lets you set defaults globally and override them per chat.
 
 A local-first app still needs a network once: to download the model. That request goes to the model host. After the download, inference, storage and chat history are local.
 
-On Android, the model lives in the app's data directory. On iOS, it lives in `Library/Caches` so the system can reclaim it; LocalMind detects a missing file and asks you to download it again. On the web, the browser caches the model. The app has no account system and no telemetry endpoint.
+On Android, the model lives in the app's data directory. The signed Capacitor iOS app keeps it in `Library/Caches` so the system can reclaim it; LocalMind detects a missing file and asks you to download it again. The iOS sideload shell uses WebView storage. On the web, the browser caches the model. The app has no account system and no telemetry endpoint.
 
 ### 10. How to choose your first model
 
@@ -270,7 +270,8 @@ All five are Apache-2.0. The app links to the publisher's license and model card
 - Node.js 22+
 - npm 10+
 - For Android: JDK 21, Android SDK platform 36, build-tools 36.0.0, adb
-- For iOS: macOS, Xcode and CocoaPods (the shell cannot compile on Linux)
+- For signed iOS: macOS, Xcode and CocoaPods
+- For the unsigned iOS sideload shell: Linux, Clang, `ld64.lld` 20+, and the iPhoneOS 18.6 SDK (see [`ios-sideload/`](ios-sideload/))
 
 ### Web
 
@@ -313,6 +314,10 @@ The release build uses the same project with a signing config. See [distribution
 
 ### iOS
 
+Two paths exist:
+
+1. **Signed Capacitor app** (the existing `ios/` project):
+
 ```bash
 npm run build
 npx cap sync ios          # runs pod install when CocoaPods is available
@@ -320,7 +325,16 @@ cd ios/App && pod install # if sync did not do it
 open App.xcworkspace
 ```
 
-Build and sign in Xcode, then distribute through TestFlight, the App Store or Ad Hoc. A public web page cannot install an unsigned `.ipa`. The complete route is in [docs/DISTRIBUTION.md](docs/DISTRIBUTION.md#ios).
+Build and sign in Xcode, then distribute through TestFlight, the App Store or Ad Hoc. This is the right path for a public install.
+
+2. **Unsigned sideload shell** (`ios-sideload/`, builds on Linux):
+
+```bash
+npm run build
+./ios-sideload/build.sh
+```
+
+The output is `ios-sideload/build/localmind-ios.ipa`. It is unsigned, so it must be re-signed with Sideloadly or AltStore (or a paid Apple Developer certificate). See [`docs/IOS-SIDELOAD.md`](docs/IOS-SIDELOAD.md) for the install steps and the 7-day limitation of a free Apple ID.
 
 ### Docker
 
@@ -344,6 +358,7 @@ Open <http://127.0.0.1:8080>. The image is a static nginx build with COOP/COEP a
 ```text
 android/               Capacitor Android shell (minSdk 24, targetSdk 36)
 ios/                   Capacitor iOS shell (CocoaPods, iOS 15+)
+ios-sideload/          Linux-built WKWebView shell, unsigned sideload IPA
 src/
   App.tsx              layout, onboarding, themes, views
   store.ts             Zustand store: chats, settings, downloads, generation
@@ -375,7 +390,7 @@ What has actually been tested in this repository:
 - Native integrations: share-sheet export, Android back navigation, external browser links, model license links and a cold start with a cached model.
 - Hardening: malformed JSON imports are sanitized; invalid settings, HTTP model URLs and invalid roles are dropped; prototype pollution is blocked.
 - Packaging: the signed APK passes `apksigner verify` and `zipalign -c -P 16`; native libraries are 16 KB aligned. The AAB verifies with `jarsigner`.
-- iOS: CocoaPods shell generated and synced; privacy manifest and Caches cleanup are in place. It has not been compiled in this Linux environment because Xcode requires macOS. The iOS section is explicit about that boundary.
+- iOS: the unsigned sideload shell builds on Linux with the iPhoneOS 18.6 SDK and Clang/LLD. The final arm64 binary uses chained fixups, targets iOS 17.0, has no dynamic-lookup placeholders, and its `wllama.wasm` matches the web build byte for byte. It has not been installed or exercised on a physical iPhone in this environment. The signed Capacitor shell requires macOS and Xcode and has not been compiled here.
 
 The checks are reproducible in [`.github/workflows/ci.yml`](.github/workflows/ci.yml). Release artifacts include SHA-256 checksums. Verify the APK before installing:
 
@@ -389,8 +404,9 @@ apksigner verify --print-certs localmind-android.apk
 - **CPU only, by design.** No Metal, Vulkan or CUDA path. This keeps behavior consistent and the privacy story simple; it also means 2B models are slow on phones.
 - **Small models are small.** A 360M or 2B model will not match a frontier hosted model. Use LocalMind for private and offline work, not for pretending otherwise.
 - **Text only.** The engine integration does not expose vision or audio.
-- **iOS needs Apple's distribution path.** The project is ready; a public install requires signing, provisioning and TestFlight or the App Store.
-- **iOS can purge models.** They live in `Library/Caches`; LocalMind detects a missing or truncated file and asks for a re-download.
+- **The iOS sideload build is unsigned.** Re-sign it with Sideloadly/AltStore or a paid certificate. A free Apple ID normally needs re-signing every 7 days. For a public install, use TestFlight or the App Store with the Capacitor app.
+- **The iOS sideload build is a WebView shell.** It uses the same wllama/WASM path as the web app, not the native llama.cpp plugin in the Capacitor app, so it is slower and subject to WebView storage limits.
+- **iOS can purge models.** The Capacitor app keeps them in `Library/Caches`; the sideload shell uses WebView storage. LocalMind detects a missing or truncated file and asks for a re-download.
 - **GitHub Pages is single-threaded for WebAssembly.** The static host cannot send COOP/COEP. Use the Docker image or a host you control for SharedArrayBuffer.
 - **Browser storage can be evicted.** Keep the PWA installed and enough free space available.
 - **No synchronization.** Chats are local. There is no account and no cloud backup by default.
@@ -402,6 +418,7 @@ apksigner verify --print-certs localmind-android.apk
 | Web | GitHub Pages and any static host | Live |
 | Android | Signed APK from GitHub Releases | Published per release |
 | Android | Google Play (AAB) | Build artifact included; store listing is separate |
+| iOS | Unsigned sideload IPA from GitHub Releases | Published; re-sign to install |
 | iOS | TestFlight / App Store / Ad Hoc | Requires Apple signing |
 | Container | GHCR | Published per release |
 | Source | MIT | Open |
