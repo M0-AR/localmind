@@ -110,7 +110,7 @@
           <div class="hero-proof" aria-label="Product facts">
             <div><strong>0</strong><span>bytes uploaded</span></div>
             <div><strong>100%</strong><span>on-device inference</span></div>
-            <div><strong>219 MB</strong><span>smallest model</span></div>
+            <div><strong>209 MB</strong><span>smallest model</span></div>
             <div><strong>MIT</strong><span>open source</span></div>
           </div>
           <p class="micro">
@@ -422,12 +422,13 @@
             <div class="download-copy">
               <p class="kicker">Take it with you</p>
               <h2>Download LocalMind.</h2>
-              <p>Android installs directly from a signed APK. The web app runs in this browser. iOS needs Apple’s signed distribution path — the app shell is ready; a TestFlight/App Store build is the honest route for a public install.</p>
+              <p>Android installs directly from a signed APK. The web app runs in this browser. iPhone and iPad can use the unsigned sideload IPA: download it, re-sign it with Sideloadly or AltStore, and install it from your computer.</p>
               <div class="download-actions">
                 <a class="btn primary" href="https://github.com/M0-AR/localmind/releases/latest/download/localmind-android.apk">Download Android APK <span aria-hidden="true">↓</span></a>
+                <a class="btn ghost" href="https://github.com/M0-AR/localmind/releases/latest/download/localmind-ios.ipa">Download iOS IPA <span aria-hidden="true">↓</span></a>
                 <a class="btn ghost" href="./?demo=chat" target="_blank" rel="noreferrer">Open the web app</a>
               </div>
-              <p class="micro">Android: allow install from your browser if prompted. Verify the SHA-256 from the release page. iOS: use TestFlight or the App Store once the signed build is published; a raw .ipa cannot be installed by the public.</p>
+              <p class="micro">Android: allow install from your browser if prompted. iOS: the IPA is unsigned; Sideloadly or AltStore re-signs it. A free Apple ID normally needs re-signing every 7 days. Verify the SHA-256 from the release page.</p>
             </div>
             <div class="download-qr-grid">
               <figure class="qr-card">
@@ -435,8 +436,8 @@
                 <figcaption><strong>Android</strong><span>Direct APK</span><a href="https://github.com/M0-AR/localmind/releases/latest/download/localmind-android.apk">Download</a></figcaption>
               </figure>
               <figure class="qr-card">
-                <img src="./qr/ios.png" width="180" height="180" alt="QR code to the LocalMind iOS installation guide" />
-                <figcaption><strong>iPhone / iPad</strong><span>TestFlight guide</span><a href="#ios-guide">How iOS works</a></figcaption>
+                <img src="./qr/ios.png" width="180" height="180" alt="QR code to the LocalMind iOS sideload guide" />
+                <figcaption><strong>iPhone / iPad</strong><span>Sideload guide</span><a href="#ios-guide">How to install</a></figcaption>
               </figure>
               <figure class="qr-card">
                 <img src="./qr/web.png" width="180" height="180" alt="QR code to open the LocalMind interactive web demo" />
@@ -447,8 +448,8 @@
 
           <div class="install-note reveal" id="ios-guide">
             <span class="icon-chip" aria-hidden="true"><svg viewBox="0 0 24 24" width="20" height="20"><path d="M12 3v12m0 0 4-4m-4 4-4-4" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/><path d="M5 18v2h14v-2" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg></span>
-            <div><h3>Why iOS has no raw .ipa button</h3><p>Apple requires every installable iOS build to be signed and provisioned. A public website cannot bypass that. LocalMind’s iOS shell is generated with CocoaPods; publish it through TestFlight or the App Store, or use Ad Hoc for registered devices. The GitHub release page will carry the signed TestFlight link when it exists — no fake download button.</p></div>
-            <a class="text-link" href="https://github.com/M0-AR/localmind/blob/main/docs/DISTRIBUTION.md">Read the iOS distribution guide <span aria-hidden="true">→</span></a>
+            <div><h3>iOS is a sideload build</h3><p>Apple does not allow a website to install an unsigned app. Download the IPA, connect the iPhone to a computer, and use Sideloadly or AltStore to re-sign it with your Apple ID. A free account normally expires after 7 days. The signed Capacitor app remains the route for TestFlight or the App Store.</p></div>
+            <a class="text-link" href="https://github.com/M0-AR/localmind/blob/main/docs/IOS-SIDELOAD.md">Read the iOS sideload guide <span aria-hidden="true">→</span></a>
           </div>
         </div>
       </section>
@@ -460,7 +461,7 @@
         </div>
         <div class="faq-grid">
           <details class="faq-item reveal"><summary>Does it really work offline?</summary><p>Yes, after the model file is downloaded. On the web the model is cached by the browser; on Android and iOS it lives in the app sandbox. Downloads are the only network operation LocalMind initiates.</p></details>
-          <details class="faq-item reveal delay-1"><summary>Which phones can run it?</summary><p>Start with SmolLM2 360M (about 219 MB) on a low-memory device. Qwen3.5 0.8B needs roughly 1–2 GB of free memory; 2B models want 5–8 GB. The in-app fit estimator and the value lab use the same planning idea.</p></details>
+          <details class="faq-item reveal delay-1"><summary>Which phones can run it?</summary><p>Start with LFM2.5 350M (about 209 MB) on a low-memory device. LFM2 700M needs roughly 1 GB of free memory; 2B models want 5–8 GB. The in-app fit estimator and the value lab use the same planning idea.</p></details>
           <details class="faq-item reveal"><summary>Can I use my own GGUF?</summary><p>Yes. Open Models, add a direct HTTPS link to a single GGUF file and LocalMind will check the URL, download it and verify the size. It does not convert models or run a server.</p></details>
           <details class="faq-item reveal delay-1"><summary>Is my data sent anywhere?</summary><p>No. There is no account, no telemetry and no inference API. The demo and app store chats locally. If you download a model, the request goes to the model host you choose; nothing else leaves the device.</p></details>
           <details class="faq-item reveal"><summary>Does it use the GPU?</summary><p>No. Both the native and web paths force CPU inference. That keeps behavior consistent and avoids device-specific acceleration. It is slower than a GPU, and honest about it.</p></details>
