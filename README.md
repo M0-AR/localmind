@@ -35,7 +35,7 @@
 | Channel | What you get | Link |
 | --- | --- | --- |
 | **Showcase** | The product story, live iframes, value lab, 3D neural lab and installation guide | [M0-AR.github.io/localmind/preview.html](https://M0-AR.github.io/localmind/preview.html) |
-| **Web app** | The real React app in your browser. Pick SmolLM2 360M for the smallest download. | [Open the web app](https://M0-AR.github.io/localmind/?demo=chat) |
+| **Web app** | The real React app in your browser. Pick LFM2.5 350M for the smallest bilingual download. | [Open the web app](https://M0-AR.github.io/localmind/?demo=chat) |
 | **Android** | Signed APK, direct install. Android 7.0+ (`minSdk 24`), arm64 or x86_64. | [Download APK](https://github.com/M0-AR/localmind/releases/latest/download/localmind-android.apk) |
 | **iOS** | Unsigned sideload IPA built on Linux. Re-sign with Sideloadly/AltStore; TestFlight or the App Store for public installs. | [Download IPA](https://github.com/M0-AR/localmind/releases/latest/download/localmind-ios.ipa) · [guide](docs/IOS-SIDELOAD.md) |
 | **Self-host** | Static build or the published container. No backend to operate. | [Self-hosting guide](docs/SELF-HOSTING.md) |
@@ -77,7 +77,7 @@ A hosted assistant has a bill that grows with every token. LocalMind has a downl
 
 ### 5. Designed for the small screen and the small model
 
-The model catalog is deliberately small and CPU-friendly. The default is SmolLM2 360M for the browser and low-memory phones; Qwen3.5 0.8B is the recommended phone model; 2B is for machines with more headroom. The fit estimator adds model size, KV-cache cost and a safety margin before it tells you “Fits.”
+The model catalog is deliberately small and CPU-friendly. LFM2 700M is the recommended phone model for Arabic and English; LFM2.5 350M is the fastest option for older phones and the browser; 2B is for machines with more headroom. The fit estimator adds model size, KV-cache cost and a safety margin before it tells you “Fits.”
 
 ---
 
@@ -85,7 +85,7 @@ The model catalog is deliberately small and CPU-friendly. The default is SmolLM2
 
 - **Streaming local chat** with markdown, code highlighting, thinking blocks, token counts and tokens/second.
 - **Bring your own GGUF** — paste a direct HTTPS link to a single `.gguf` file. The URL is validated, the file is downloaded once and its size is checked.
-- **Five curated models** from Hugging Face, with license links on every card.
+- **Seven curated models** from Hugging Face, with license links on every card.
 - **A fit estimator** that compares model size plus KV cache with your RAM budget.
 - **Per-chat controls** for temperature, top-p, top-k, repeat penalty, max tokens and context length.
 - **Local history** with rename, delete, export, import and full reset.
@@ -160,7 +160,7 @@ A raw model might store each weight in 16 or 32 bits. **Quantization** stores we
 - `Q8_0`: about 8 bits per weight. Larger, slower, closer to the original.
 - `Q4_0`: about 4 bits per weight. Smaller and faster, with some quality loss.
 
-A smaller quantized model fits on more devices. That is the whole reason SmolLM2 360M at Q4_0 is the browser starting point: roughly 219 MB instead of a file several times larger.
+A smaller quantized model fits on more devices. That is the whole reason LFM2.5 350M at Q4_0 is the browser starting point: roughly 209 MB instead of a file several times larger.
 
 ### 6. RAM is the real constraint
 
@@ -180,7 +180,7 @@ If the peak is below the budget, the model is marked **Fits**. This is planning 
 
 ### 7. Speed is tokens per second, not magic
 
-CPU inference is slower than a data-center GPU. On the Android 16 test emulator, SmolLM2 360M generated roughly 25–45 tokens/second after load; prompt processing was faster. A real phone will vary with cores, thermal state and memory pressure. A 2B model is noticeably slower than a 360M model.
+CPU inference is slower than a data-center GPU. On the Android 16 test emulator, SmolLM2 360M generated roughly 25–45 tokens/second after load; prompt processing was faster. In the browser on the x86_64 build host, LFM2 700M generated 72–77 tokens/second. A real phone will vary with cores, thermal state and memory pressure. A 2B model is noticeably slower than a 700M model.
 
 The first response after a model loads is also slower because the weights have to be read into memory. Later responses reuse the loaded model.
 
@@ -203,8 +203,8 @@ On Android, the model lives in the app's data directory. The signed Capacitor iO
 
 ### 10. How to choose your first model
 
-- **Browser or old phone:** SmolLM2 360M Q4_0.
-- **Modern phone, 6–8 GB RAM:** Qwen3.5 0.8B Q4_0.
+- **Browser or old phone:** LFM2.5 350M Q4_0 (QAD), or SmolLM2 360M for English-only drafts.
+- **Modern phone, 6–8 GB RAM:** LFM2 700M Q4_K_M.
 - **Laptop or 12 GB phone:** Qwen3.5 2B Q4_0.
 - **You care more about quality than speed:** try Q8_0 after the Q4_0 version works.
 
@@ -253,13 +253,15 @@ The web build needs `Cross-Origin-Opener-Policy: same-origin` and `Cross-Origin-
 
 | Model | Quant | Size | Suggested RAM | Best for |
 | --- | --- | ---: | ---: | --- |
-| SmolLM2 360M Instruct | Q4_0 | 219 MB | 1 GB+ | Browser demo, old phones, quick drafts |
-| Qwen3.5 0.8B | Q4_0 | 484 MB | 2 GB+ | The default phone model |
-| Qwen3.5 0.8B | Q8_0 | 774 MB | 4 GB+ | Better quality on a small model |
+| LFM2.5 350M | Q4_0 (QAD) | 209 MB | 1 GB+ | Fastest Arabic/English option, browser, old phones |
+| SmolLM2 360M Instruct | Q4_0 | 219 MB | 1 GB+ | English-only browser demo and quick drafts |
+| LFM2 700M | Q4_K_M | 447 MB | 2 GB+ | Best bilingual pick under 1B |
+| Qwen3.5 0.8B | Q4_K_M | 508 MB | 2 GB+ | Experimental multilingual |
+| Qwen3.5 0.8B | Q8_0 | 774 MB | 4 GB+ | Experimental higher-precision small model |
 | Qwen3.5 2B | Q4_0 | 1.13 GB | 5 GB+ | Laptops and 8 GB phones |
 | Qwen3.5 2B | Q8_0 | 1.87 GB | 8 GB+ | High-memory devices, best quality |
 
-All five are Apache-2.0. The app links to the publisher's license and model card. Downloads come from the original Hugging Face publishers. LocalMind does not rehost weights.
+Qwen and SmolLM2 are Apache-2.0. LFM2 and LFM2.5 use the LFM Open License v1.0, which allows commercial use below $10M annual revenue; larger deployments need a commercial license. The app links to the publisher's license and model card. Downloads come from the original Hugging Face publishers. LocalMind does not rehost weights.
 
 ---
 
@@ -282,7 +284,7 @@ npm install --ignore-scripts --no-audit --no-fund
 npm run dev
 ```
 
-Open <http://127.0.0.1:5173>. Choose **Models**, download SmolLM2 360M, then start a chat.
+Open <http://127.0.0.1:5173>. Choose **Models**, download LFM2 700M, then start a chat.
 
 > **Why `--ignore-scripts`?** The native inference plugin depends on `node-llama-cpp`, whose postinstall tries to compile llama.cpp and can fail on machines without a full native toolchain. The web build does not need it. If the script succeeds on your machine, a plain `npm install` is fine.
 
@@ -385,7 +387,7 @@ Dockerfile             static multi-stage image
 
 What has actually been tested in this repository:
 
-- Web: `npm run typecheck`, `npm run lint` and `npm run build` pass. The live demo, model tabs, quiz and responsive layouts have been exercised in a real browser.
+- Web: `npm run typecheck`, `npm run lint` and `npm run build` pass. The live demo, model tabs, quiz and responsive layouts have been exercised in a real browser. LFM2 700M was downloaded and loaded through wllama in Chromium, then answered Arabic and English prompts at 72–77 tokens/second.
 - Android: signed release APK (`v1.0.0`, version code `10000`) built with Gradle 8.14.3, installed on an Android 16 (API 36) x86_64 emulator, restored with SmolLM2 360M, and answered a fresh prompt in airplane mode. Observed generation was roughly 25–45 tokens/second on that emulator.
 - Native integrations: share-sheet export, Android back navigation, external browser links, model license links and a cold start with a cached model.
 - Hardening: malformed JSON imports are sanitized; invalid settings, HTTP model URLs and invalid roles are dropped; prototype pollution is blocked.
@@ -402,7 +404,7 @@ apksigner verify --print-certs localmind-android.apk
 ## Limitations
 
 - **CPU only, by design.** No Metal, Vulkan or CUDA path. This keeps behavior consistent and the privacy story simple; it also means 2B models are slow on phones.
-- **Small models are small.** A 360M or 2B model will not match a frontier hosted model. Use LocalMind for private and offline work, not for pretending otherwise.
+- **Small models are small.** A 350M, 700M or 2B model will not match a frontier hosted model. Use LocalMind for private and offline work, not for pretending otherwise.
 - **Text only.** The engine integration does not expose vision or audio.
 - **The iOS sideload build is unsigned.** Re-sign it with Sideloadly/AltStore or a paid certificate. A free Apple ID normally needs re-signing every 7 days. For a public install, use TestFlight or the App Store with the Capacitor app.
 - **The iOS sideload build is a WebView shell.** It uses the same wllama/WASM path as the web app, not the native llama.cpp plugin in the Capacitor app, so it is slower and subject to WebView storage limits.

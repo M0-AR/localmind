@@ -14,8 +14,8 @@ They stay in local storage on the device. There is no synchronization and no clo
 
 ## Which model should I start with?
 
-- Browser, old phone, quick drafts: **SmolLM2 360M Q4_0** (219 MB).
-- Modern phone: **Qwen3.5 0.8B Q4_0** (484 MB).
+- Browser, old phone, quick drafts: **LFM2.5 350M Q4_0 (QAD)** (209 MB).
+- Modern phone: **LFM2 700M Q4_K_M** (447 MB).
 - Laptop or 12 GB phone: **Qwen3.5 2B Q4_0** (1.13 GB).
 
 Start small, confirm the full download → load → answer → export loop, then move up.
@@ -66,11 +66,11 @@ The code is MIT, so yes, with the license notice. Model weights have their own l
 
 ## How large is the app?
 
-The Android APK includes the Capacitor shell and native inference libraries. The models are downloaded separately: 219 MB to 1.87 GB depending on the model. The web build includes the WASM runtime and is served as static files.
+The Android APK includes the Capacitor shell and native inference libraries. The models are downloaded separately: 209 MB to 1.87 GB depending on the model. The web build includes the WASM runtime and is served as static files.
 
 ## Does it work on a 4 GB phone?
 
-SmolLM2 360M is the safest starting point. Qwen3.5 0.8B Q4_0 may fit depending on the OS and background apps. The fit estimator is conservative but advisory.
+LFM2.5 350M is the safest starting point. LFM2 700M usually fits on a 4 GB phone depending on the OS and background apps. The fit estimator is conservative but advisory.
 
 ## Why does iOS sometimes ask me to download the model again?
 

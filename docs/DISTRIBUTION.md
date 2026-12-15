@@ -51,7 +51,7 @@ The direct APK is the fastest public install path. It is signed with the release
 
 - Android 7.0 (API 24) or newer.
 - `arm64-v8a` or `x86_64` device. The native inference plugin ships those ABIs.
-- Enough free storage for the app plus one model (219 MB for SmolLM2 360M).
+- Enough free storage for the app plus one model (209 MB for LFM2.5 350M).
 - Permission to install unknown apps if installing from a browser.
 
 The package id is `app.localmind.chat`.
@@ -120,7 +120,7 @@ adb install localmind-android.apk
 adb shell am start -n app.localmind.chat/.MainActivity
 ```
 
-Test the full loop: open Models, download SmolLM2 360M, ask a question, enable airplane mode, ask another question, export the chat.
+Test the full loop: open Models, download LFM2 700M, ask a question, enable airplane mode, ask another question, export the chat.
 
 ### GitHub Actions release secrets
 

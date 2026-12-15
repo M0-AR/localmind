@@ -107,7 +107,7 @@
           <div class="hero-proof" aria-label="Product facts">
             <div><strong>0</strong><span>bytes uploaded</span></div>
             <div><strong>100%</strong><span>on-device inference</span></div>
-            <div><strong>219 MB</strong><span>smallest model</span></div>
+            <div><strong>209 MB</strong><span>smallest model</span></div>
             <div><strong>MIT</strong><span>open source</span></div>
           </div>
           <p class="micro">
@@ -458,7 +458,7 @@
         </div>
         <div class="faq-grid">
           <details class="faq-item reveal"><summary>Does it really work offline?</summary><p>Yes, after the model file is downloaded. On the web the model is cached by the browser; on Android and iOS it lives in the app sandbox. Downloads are the only network operation LocalMind initiates.</p></details>
-          <details class="faq-item reveal delay-1"><summary>Which phones can run it?</summary><p>Start with SmolLM2 360M (about 219 MB) on a low-memory device. Qwen3.5 0.8B needs roughly 1–2 GB of free memory; 2B models want 5–8 GB. The in-app fit estimator and the value lab use the same planning idea.</p></details>
+          <details class="faq-item reveal delay-1"><summary>Which phones can run it?</summary><p>Start with LFM2.5 350M (about 209 MB) on a low-memory device. LFM2 700M needs roughly 1 GB of free memory; 2B models want 5–8 GB. The in-app fit estimator and the value lab use the same planning idea.</p></details>
           <details class="faq-item reveal"><summary>Can I use my own GGUF?</summary><p>Yes. Open Models, add a direct HTTPS link to a single GGUF file and LocalMind will check the URL, download it and verify the size. It does not convert models or run a server.</p></details>
           <details class="faq-item reveal delay-1"><summary>Is my data sent anywhere?</summary><p>No. There is no account, no telemetry and no inference API. The demo and app store chats locally. If you download a model, the request goes to the model host you choose; nothing else leaves the device.</p></details>
           <details class="faq-item reveal"><summary>Does it use the GPU?</summary><p>No. Both the native and web paths force CPU inference. That keeps behavior consistent and avoids device-specific acceleration. It is slower than a GPU, and honest about it.</p></details>

@@ -142,8 +142,8 @@ If peak is below budget, the UI says **Fits**. That is guidance, not a guarantee
 
 Practical rules:
 
-- 4 GB phone: start with SmolLM2 360M or Qwen3.5 0.8B Q4_0.
-- 6–8 GB phone: Qwen3.5 0.8B Q4_0 is comfortable; 2B Q4_0 may fit but will be slower.
+- 4 GB phone: start with LFM2.5 350M or LFM2 700M.
+- 6–8 GB phone: LFM2 700M is comfortable; 2B Q4_0 may fit but will be slower.
 - 12 GB phone or laptop: 2B Q4_0/Q8_0 becomes practical.
 - Browser: memory limits are shared with every open tab. Start small.
 
@@ -215,10 +215,10 @@ Start with the smallest model that can do your job.
 
 | Situation | Start with | Why |
 | --- | --- | --- |
-| Browser demo, old phone, quick drafts | SmolLM2 360M Q4_0 | 219 MB, fast, low memory |
-| Modern phone, everyday questions | Qwen3.5 0.8B Q4_0 | Better quality, still phone-friendly |
+| Browser demo, old phone, quick drafts | LFM2.5 350M Q4_0 (QAD) | 209 MB, fast, low memory, Arabic and English |
+| Modern phone, everyday questions | LFM2 700M Q4_K_M | Best bilingual balance under 1B |
 | Laptop or 12 GB phone | Qwen3.5 2B Q4_0 | More reasoning, more memory |
-| Quality over speed on a strong device | Qwen3.5 0.8B or 2B Q8_0 | Less quantization loss |
+| Quality over speed on a strong device | Qwen3.5 2B Q8_0 | Less quantization loss |
 
 Do not start with the largest model. Confirm the full loop first: download, load, answer, export, reload. Then move up.
 
@@ -226,7 +226,7 @@ Do not start with the largest model. Confirm the full loop first: download, load
 
 ## 12. A five-minute exercise
 
-1. Open the web app and download SmolLM2 360M.
+1. Open the web app and download LFM2.5 350M.
 2. Ask: “Explain what a token is in two sentences.”
 3. Look at the token count and tokens/second under the reply.
 4. Open the context panel and change temperature to `0.2`. Ask the same question again.

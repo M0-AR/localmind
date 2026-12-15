@@ -13,19 +13,60 @@ export const CATALOG: ModelDef[] = [
     description: 'The sweet spot for CPU phones. Small enough to stay snappy, smart enough for everyday questions.',
     license: APACHE,
     licenseUrl: 'https://huggingface.co/unsloth/Qwen3.5-0.8B-GGUF',
-    url: 'https://huggingface.co/unsloth/Qwen3.5-0.8B-GGUF/resolve/main/Qwen3.5-0.8B-Q4_0.gguf',
-    fileName: 'Qwen3.5-0.8B-Q4_0.gguf',
-    sizeBytes: 507154688,
-    quant: 'Q4_0',
+    url: 'https://huggingface.co/unsloth/Qwen3.5-0.8B-GGUF/resolve/main/Qwen3.5-0.8B-Q4_K_M.gguf',
+    fileName: 'Qwen3.5-0.8B-Q4_K_M.gguf',
+    sizeBytes: 532517120,
+    quant: 'Q4_K_M',
     contextTrain: 262144,
     layers: 24,
     kvHeads: 2,
     headDim: 256,
     minRamGB: 2,
-    speed: 5,
+    speed: 4,
+    recommended: false,
+    tags: ['Experimental', 'Multilingual'],
+    note: 'Experimental: may hallucinate or loop. Prefer LFM2 700M for Arabic and English.',
+  },
+  {
+    id: 'lfm2-700m-q4',
+    name: 'LFM2 700M',
+    vendor: 'Liquid AI',
+    description: 'The best bilingual pick under 1B. Handles Arabic and English well, stays fast and fits almost anywhere.',
+    license: 'LFM Open License v1.0',
+    licenseUrl: 'https://huggingface.co/LiquidAI/LFM2-700M-GGUF/blob/main/LICENSE',
+    url: 'https://huggingface.co/LiquidAI/LFM2-700M-GGUF/resolve/main/LFM2-700M-Q4_K_M.gguf',
+    fileName: 'LFM2-700M-Q4_K_M.gguf',
+    sizeBytes: 468624320,
+    quant: 'Q4_K_M',
+    contextTrain: 32768,
+    layers: 16,
+    kvHeads: 8,
+    headDim: 64,
+    minRamGB: 2,
+    speed: 4,
     recommended: true,
-    tags: ['Fast', 'Phone-friendly'],
-    note: 'May show a short thinking block on harder questions.',
+    tags: ['Arabic', 'English', 'Balanced'],
+    note: 'Best all-round choice under 1B. LFM Open License v1.0.',
+  },
+  {
+    id: 'lfm25-350m-q4',
+    name: 'LFM2.5 350M',
+    vendor: 'Liquid AI',
+    description: 'The fastest bilingual option. Great for older phones, quick answers and the browser.',
+    license: 'LFM Open License v1.0',
+    licenseUrl: 'https://huggingface.co/LiquidAI/LFM2.5-350M-GGUF/blob/main/LICENSE',
+    url: 'https://huggingface.co/LiquidAI/LFM2.5-350M-GGUF/resolve/main/LFM2.5-350M-QAD-Q4_0.gguf',
+    fileName: 'LFM2.5-350M-QAD-Q4_0.gguf',
+    sizeBytes: 219312832,
+    quant: 'Q4_0 (QAD)',
+    contextTrain: 32768,
+    layers: 16,
+    kvHeads: 8,
+    headDim: 64,
+    minRamGB: 1,
+    speed: 5,
+    tags: ['Tiny', 'Arabic', 'English', 'Fast'],
+    note: 'Quantization-aware distillation. Very fast, slightly less polished than LFM2 700M.',
   },
   {
     id: 'qwen35-2b-q4',
@@ -141,8 +182,9 @@ export function findModel(id: string, installed: InstalledModel[]): ModelDef | u
 
 export function recommendedModel(deviceRamGB: number): ModelDef {
   if (deviceRamGB >= 8) return CATALOG.find((model) => model.id === 'qwen35-2b-q4') ?? CATALOG[0]
-  if (deviceRamGB >= 4) return CATALOG.find((model) => model.id === 'qwen35-08b-q4') ?? CATALOG[0]
-  return CATALOG.find((model) => model.id === 'smollm2-360m-q4') ?? CATALOG[0]
+  if (deviceRamGB >= 4) return CATALOG.find((model) => model.id === 'lfm2-700m-q4') ?? CATALOG[0]
+  if (deviceRamGB >= 2) return CATALOG.find((model) => model.id === 'lfm25-350m-q4') ?? CATALOG[0]
+  return CATALOG.find((model) => model.id === 'lfm25-350m-q4') ?? CATALOG[0]
 }
 
 export function defaultRamGB(platform: 'ios' | 'android' | 'web'): number {

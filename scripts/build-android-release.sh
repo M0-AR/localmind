@@ -15,6 +15,8 @@ if [[ -z "${JAVA_HOME:-}" || -z "${ANDROID_HOME:-}" ]]; then
   exit 1
 fi
 
+export PATH="$JAVA_HOME/bin:$PATH"
+
 VERSION_NAME="${ANDROID_VERSION_NAME:-$(node -p "require('./package.json').version")}"
 VERSION_CODE="${ANDROID_VERSION_CODE:-$(node -p "const [a,b,c]=require('./package.json').version.split('.').map(Number); a*10000+b*100+c")}"
 export ANDROID_VERSION_NAME="$VERSION_NAME"

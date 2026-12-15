@@ -251,7 +251,7 @@ Then:
 1. Open the app.
 2. Open DevTools → Application → Storage and confirm IndexedDB is available.
 3. Check that `crossOriginIsolated` is `true` in the console.
-4. Download SmolLM2 360M.
+4. Download LFM2 700M.
 5. Ask a question with the network disabled.
 
 If `crossOriginIsolated` is false, the headers are missing or applied only to the HTML document, not the worker/WASM paths. Check every response, including `wllama.wasm`.
